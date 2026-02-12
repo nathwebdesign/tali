@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>💕 Pour Tali 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rose-deep: #c2185b;
+    --rose-mid: #e91e63;
+    --rose-light: #f48fb1;
+    --rose-pale: #fce4ec;
+    --rose-blush: #fff0f3;
+    --gold: #f9a825;
+    --gold-light: #ffe082;
+    --plum: #880e4f;
+    --plum-soft: #ad1457;
+    --cream: #fff8f0;
+    --white: #ffffff;
+  }
+
+  html, body {
+    width: 100%; min-height: 100vh; min-height: 100dvh;
+    overflow: hidden;
+    font-family: 'Quicksand', sans-serif;
+    background: var(--rose-blush);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── Mesh gradient background ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, #f8bbd044 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 90%, #f48fb133 0%, transparent 50%),
+      radial-gradient(ellipse 50% 50% at 50% 50%, #fce4ec88 0%, transparent 70%),
+      linear-gradient(160deg, #fff0f3 0%, #fce4ec 30%, #f8bbd022 60%, #fff0f3 100%);
+    z-index: 0;
+  }
+
+  /* ── Floating hearts canvas ── */
+  #hearts-bg {
+    position: fixed; inset: 0;
+    z-index: 1; pointer-events: none;
+  }
+
+  /* ── Main container ── */
+  .container {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 100vh; min-height: 100dvh;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  /* ── Decorative top hearts ── */
+  .deco-hearts {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    letter-spacing: .3em;
+    margin-bottom: .5rem;
+    animation: pulse-soft 2s ease-in-out infinite;
+    filter: drop-shadow(0 2px 8px rgba(194, 24, 91, .25));
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  /* ── Cute bear ── */
+  .bear {
+    font-size: clamp(4rem, 12vw, 7rem);
+    line-height: 1;
+    margin-bottom: .5rem;
+    animation: bear-bounce 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(194, 24, 91, .15));
+  }
+
+  @keyframes bear-bounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(-3deg); }
+    75% { transform: translateY(-4px) rotate(3deg); }
+  }
+
+  /* ── Title ── */
+  .title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 7vw, 3.8rem);
+    font-weight: 700;
+    color: var(--rose-deep);
+    line-height: 1.25;
+    margin-bottom: .4rem;
+    text-shadow: 0 2px 12px rgba(194, 24, 91, .18);
+    animation: title-in .8s cubic-bezier(.34, 1.56, .64, 1) both;
+  }
+
+  @keyframes title-in {
+    from { opacity: 0; transform: translateY(30px) scale(.9); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .title .name {
+    display: block;
+    font-size: 1.3em;
+    background: linear-gradient(135deg, var(--rose-deep), var(--plum-soft), var(--rose-mid));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Subtitle / funny message ── */
+  .subtitle {
+    font-size: clamp(1rem, 3.5vw, 1.35rem);
+    font-weight: 600;
+    color: var(--plum-soft);
+    min-height: 2.5em;
+    margin-bottom: 1.8rem;
+    transition: all .35s ease;
+    animation: fade-up .6s .3s both;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .subtitle.shake {
+    animation: msg-shake .5s ease;
+    color: var(--rose-deep);
+  }
+
+  @keyframes msg-shake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    20% { transform: translateX(-6px) rotate(-2deg); }
+    40% { transform: translateX(6px) rotate(2deg); }
+    60% { transform: translateX(-4px) rotate(-1deg); }
+    80% { transform: translateX(4px) rotate(1deg); }
+  }
+
+  /* ── Buttons wrapper ── */
+  .btn-area {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    animation: fade-up .6s .5s both;
+  }
+
+  /* ── OUI button ── */
+  .btn-oui {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    color: var(--white);
+    border: none; outline: none; cursor: pointer;
+    padding: .85em 2.8em;
+    border-radius: 60px;
+    background: linear-gradient(135deg, var(--rose-mid), var(--rose-deep), var(--plum-soft));
+    background-size: 200% 200%;
+    box-shadow:
+      0 4px 20px rgba(233, 30, 99, .35),
+      0 0 0 0 rgba(233, 30, 99, .3),
+      inset 0 1px 0 rgba(255,255,255,.2);
+    transition: all .4s cubic-bezier(.34, 1.56, .64, 1);
+    animation: oui-glow 2s ease-in-out infinite alternate, bg-shift 4s ease infinite;
+    position: relative;
+    z-index: 5;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @keyframes bg-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes oui-glow {
+    from { box-shadow: 0 4px 20px rgba(233,30,99,.35), 0 0 0 0 rgba(233,30,99,.3); }
+    to   { box-shadow: 0 6px 30px rgba(233,30,99,.45), 0 0 0 8px rgba(233,30,99,.08); }
+  }
+
+  .btn-oui:hover, .btn-oui:active {
+    transform: scale(1.06);
+    box-shadow: 0 8px 35px rgba(233,30,99,.5), 0 0 0 6px rgba(233,30,99,.12);
+  }
+
+  .btn-oui::after {
+    content: ' 💖';
+  }
+
+  /* ── NON button ── */
+  .btn-non {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--rose-light);
+    background: var(--white);
+    border: 2px solid var(--rose-light);
+    border-radius: 40px;
+    padding: .6em 2em;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+    position: relative;
+    z-index: 4;
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  .btn-non.escaped {
+    position: fixed !important;
+    z-index: 9999 !important;
+  }
+
+  .btn-non:hover {
+    border-color: var(--rose-mid);
+    color: var(--rose-mid);
+  }
+
+  /* ── Celebration overlay ── */
+  .celebration {
+    position: fixed; inset: 0;
+    z-index: 1000;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, #fff0f3ee 0%, #fce4ecdd 100%);
+    backdrop-filter: blur(12px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .6s ease;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .celebration.active {
+    opacity: 1; pointer-events: auto;
+  }
+
+  .celeb-hearts {
+    font-size: clamp(3rem, 10vw, 5rem);
+    animation: celeb-pop .6s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  .celeb-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.2rem, 8vw, 4.5rem);
+    font-weight: 700;
+    color: var(--rose-deep);
+    margin: .5rem 0;
+    animation: celeb-pop .6s .15s cubic-bezier(.34,1.56,.64,1) both;
+    text-shadow: 0 2px 20px rgba(194,24,91,.2);
+  }
+
+  .celeb-sub {
+    font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+    font-weight: 600;
+    color: var(--plum-soft);
+    animation: celeb-pop .6s .3s cubic-bezier(.34,1.56,.64,1) both;
+    max-width: 380px;
+    line-height: 1.5;
+  }
+
+  .celeb-emoji-rain {
+    position: fixed; inset: 0;
+    pointer-events: none; z-index: 1001;
+    overflow: hidden;
+  }
+
+  @keyframes celeb-pop {
+    from { opacity: 0; transform: scale(.3) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* ── Falling celebration emojis ── */
+  .falling {
+    position: absolute;
+    top: -60px;
+    animation: fall linear forwards;
+    font-size: 2rem;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── Hearts counter ── */
+  .love-meter {
+    margin-top: 1.5rem;
+    display: flex; align-items: center; gap: .4rem;
+    font-size: clamp(.8rem, 2.5vw, .95rem);
+    color: var(--rose-light);
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity .4s;
+  }
+
+  .love-meter.visible { opacity: 1; }
+
+  .love-meter .hearts-row {
+    display: flex; gap: 2px;
+    font-size: 1.1em;
+  }
+
+  /* ── Sparkle burst on oui ── */
+  @keyframes sparkle {
+    0%   { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .sparkle-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 1.5rem;
+  }
+
+  /* ── Mobile adjustments ── */
+  @media (max-width: 480px) {
+    .container { padding: 1.5rem 1rem; }
+    .btn-area { min-height: 180px; }
+  }
+
+  /* ── Hide scrollbar subtly ── */
+  ::-webkit-scrollbar { width: 0; }
+</style>
+</head>
+<body>
+
+<canvas id="hearts-bg"></canvas>
+
+<div class="container">
+  <div class="deco-hearts">💕 💗 💕</div>
+  <div class="bear">🧸</div>
+  <h1 class="title">
+    <span class="name">Tali,</span>
+    tu veux être ma Valentine ?
+  </h1>
+  <p class="subtitle" id="subtitle">Je t'attends... 🥺</p>
+
+  <div class="btn-area" id="btnArea">
+    <button class="btn-oui" id="btnOui">Oui</button>
+    <button class="btn-non" id="btnNon">Non</button>
+  </div>
+
+  <div class="love-meter" id="loveMeter">
+    <span>Niveau d'amour :</span>
+    <span class="hearts-row" id="heartsRow"></span>
+  </div>
+</div>
+
+<!-- Celebration overlay -->
+<div class="celebration" id="celebration">
+  <div class="celeb-emoji-rain" id="emojiRain"></div>
+  <div class="celeb-hearts">💖✨💖</div>
+  <div class="celeb-title">Je le savais ! 🥰</div>
+  <div class="celeb-sub">
+    Tu viens de faire de moi la personne la plus heureuse du monde 💕<br><br>
+    Je t'aime Tali ❤️
+  </div>
+</div>
+
+<script>
+(function() {
+  /* ── Elements ── */
+  var btnOui = document.getElementById('btnOui');
+  var btnNon = document.getElementById('btnNon');
+  var subtitle = document.getElementById('subtitle');
+  var loveMeter = document.getElementById('loveMeter');
+  var heartsRow = document.getElementById('heartsRow');
+  var celebration = document.getElementById('celebration');
+  var emojiRain = document.getElementById('emojiRain');
+
+  /* ── Messages on "Non" click ── */
+  var messages = [
+    "Non ? T'es sûre ? 🤔",
+    "Arrête, je sais que tu veux dire Oui ! 😏",
+    "Allez, dis Oui ! 🥺",
+    "Je sais que tu m'aimes ! 💕",
+    "Ton cœur dit Oui, écoute-le ! 💓",
+    "Nan mais sérieux, clique sur Oui ! 😤",
+    "Le bouton Non ne marche pas 😏",
+    "Plus tu dis Non, plus le Oui grandit ! 😂",
+    "T'as pas le choix en vrai... 🫣",
+    "Je vais pas abandonner ! 💪❤️",
+    "Regarde comme Oui est beau, clique dessus ! ✨",
+    "Dernière chance... dis Oui ! 🙏",
+    "Bon, j'attends... 🥹",
+    "Tu me fais de la peine là 🥺💔",
+    "OK mais... Oui quand même ? 😇",
+  ];
+
+  var nonCount = 0;
+  var ouiScale = 1;
+  var nonEscaped = false;
+
+  /* ── Move the Non button to a random spot on screen ── */
+  function escapeNon() {
+    /* First time: rip the button out of its container and put it on body */
+    if (!nonEscaped) {
+      nonEscaped = true;
+      var rect = btnNon.getBoundingClientRect();
+      btnNon.remove();
+      document.body.appendChild(btnNon);
+      btnNon.style.position = 'fixed';
+      btnNon.style.left = rect.left + 'px';
+      btnNon.style.top = rect.top + 'px';
+      btnNon.style.zIndex = '9999';
+      btnNon.style.margin = '0';
+      btnNon.classList.add('escaped');
+      /* Force the browser to paint at current location first */
+      btnNon.offsetWidth;
+    }
+
+    var btnW = btnNon.offsetWidth;
+    var btnH = btnNon.offsetHeight;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var pad = 10;
+
+    var ouiRect = btnOui.getBoundingClientRect();
+    var newX, newY, attempts = 0, ok = false;
+
+    /* Find a random position that doesn't overlap the Oui button */
+    while (attempts < 80 && !ok) {
+      newX = pad + Math.random() * Math.max(50, vw - btnW - pad * 2);
+      newY = pad + Math.random() * Math.max(50, vh - btnH - pad * 2);
+      attempts++;
+      /* Check overlap with Oui */
+      if (newX + btnW < ouiRect.left - 20 || newX > ouiRect.right + 20 ||
+          newY + btnH < ouiRect.top - 20 || newY > ouiRect.bottom + 20) {
+        ok = true;
+      }
+    }
+
+    btnNon.style.left = newX + 'px';
+    btnNon.style.top = newY + 'px';
+  }
+
+  /* ── Core handler for "Non" ── */
+  var lastNonTime = 0;
+
+  function handleNon() {
+    /* Debounce: ignore if called again within 250ms */
+    var now = Date.now();
+    if (now - lastNonTime < 250) return;
+    lastNonTime = now;
+
+    nonCount++;
+
+    /* Grow Oui button */
+    ouiScale = 1 + nonCount * 0.15;
+    if (ouiScale > 2.8) ouiScale = 2.8;
+    btnOui.style.transform = 'scale(' + ouiScale + ')';
+
+    /* Shrink Non button text */
+    btnNon.style.fontSize = Math.max(10, 14 - nonCount) + 'px';
+
+    /* Show funny message */
+    subtitle.textContent = messages[(nonCount - 1) % messages.length];
+    subtitle.classList.remove('shake');
+    subtitle.offsetWidth; /* reflow */
+    subtitle.classList.add('shake');
+
+    /* Update love meter */
+    loveMeter.classList.add('visible');
+    var hc = Math.min(nonCount, 10);
+    heartsRow.innerHTML = '';
+    for (var h = 0; h < hc; h++) heartsRow.innerHTML += '❤️';
+    if (nonCount > 10) heartsRow.innerHTML += ' 🔥';
+
+    /* Move Non button to a random spot */
+    escapeNon();
+
+    /* Haptic feedback on mobile */
+    try { navigator.vibrate(30); } catch(e) {}
+  }
+
+  /*
+   * ── EVENT BINDING ──
+   * Use BOTH touchstart (for mobile, fires instantly) and click (for desktop).
+   * Debounce prevents double-fire when both trigger.
+   */
+  btnNon.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    handleNon();
+  }, { passive: false });
+
+  btnNon.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    handleNon();
+  });
+
+  /* Dodge on hover too (desktop, after 2 clicks) */
+  btnNon.addEventListener('mouseenter', function() {
+    if (nonCount >= 2) escapeNon();
+  });
+
+  /* ── Handle Oui click ── */
+  btnOui.addEventListener('click', function() {
+    var rect = btnOui.getBoundingClientRect();
+    spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    btnNon.style.display = 'none';
+
+    setTimeout(function() {
+      celebration.classList.add('active');
+      startEmojiRain();
+      try { navigator.vibrate([50, 50, 50, 50, 100]); } catch(e) {}
+    }, 300);
+  });
+
+  /* ── Sparkle burst ── */
+  function spawnSparkles(cx, cy) {
+    var emojis = ['💖','✨','💕','💗','⭐','🌟','💝','❤️'];
+    for (var i = 0; i < 18; i++) {
+      var el = document.createElement('div');
+      el.className = 'sparkle-particle';
+      el.textContent = emojis[i % emojis.length];
+      el.style.left = cx + 'px';
+      el.style.top = cy + 'px';
+
+      var angle = (Math.PI * 2 / 18) * i;
+      var dist = 60 + Math.random() * 80;
+      var dx = Math.cos(angle) * dist;
+      var dy = Math.sin(angle) * dist;
+
+      el.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(0.3)', opacity: 0 }
+      ], { duration: 700, easing: 'ease-out', fill: 'forwards' });
+
+      document.body.appendChild(el);
+      (function(e) { setTimeout(function() { e.remove(); }, 800); })(el);
+    }
+  }
+
+  /* ── Emoji rain celebration ── */
+  function startEmojiRain() {
+    var emojis = ['💖','💕','❤️','💗','💝','🌹','✨','💘','🥰','😍','💌','🫶'];
+    var count = 0, maxEmojis = 80;
+
+    function drop() {
+      if (count >= maxEmojis) return;
+      var el = document.createElement('div');
+      el.className = 'falling';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (1.2 + Math.random() * 1.8) + 'rem';
+      var dur = 2 + Math.random() * 3;
+      el.style.animationDuration = dur + 's';
+      emojiRain.appendChild(el);
+      (function(e, d) { setTimeout(function() { e.remove(); }, d * 1000 + 100); })(el, dur);
+      count++;
+    }
+
+    for (var i = 0; i < 25; i++) setTimeout(drop, i * 60);
+    var interval = setInterval(function() {
+      drop(); drop();
+      if (count >= maxEmojis) clearInterval(interval);
+    }, 200);
+  }
+
+  /* ── Background floating hearts (Canvas) ── */
+  var canvas = document.getElementById('hearts-bg');
+  var ctx = canvas.getContext('2d');
+  var heartsList = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function createHeart() {
+    return {
+      x: Math.random() * canvas.width,
+      y: canvas.height + 30,
+      size: 10 + Math.random() * 18,
+      speed: 0.3 + Math.random() * 0.7,
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpeed: 0.01 + Math.random() * 0.02,
+      opacity: 0.08 + Math.random() * 0.15,
+      hue: 330 + Math.random() * 30,
+    };
+  }
+
+  for (var i = 0; i < 18; i++) {
+    var hh = createHeart();
+    hh.y = Math.random() * canvas.height;
+    heartsList.push(hh);
+  }
+
+  function drawHeart(x, y, size, color, opacity) {
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    var t = size * 0.3;
+    ctx.moveTo(x, y + t);
+    ctx.bezierCurveTo(x, y, x - size/2, y, x - size/2, y + t);
+    ctx.bezierCurveTo(x - size/2, y + (size+t)/2, x, y + (size+t)/1.4, x, y + size);
+    ctx.bezierCurveTo(x, y + (size+t)/1.4, x + size/2, y + (size+t)/2, x + size/2, y + t);
+    ctx.bezierCurveTo(x + size/2, y, x, y, x, y + t);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function animateHearts() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (var i = 0; i < heartsList.length; i++) {
+      var h = heartsList[i];
+      h.y -= h.speed;
+      h.wobble += h.wobbleSpeed;
+      drawHeart(h.x + Math.sin(h.wobble) * 30, h.y, h.size, 'hsl(' + h.hue + ',70%,70%)', h.opacity);
+      if (h.y < -40) heartsList[i] = createHeart();
+    }
+    requestAnimationFrame(animateHearts);
+  }
+  animateHearts();
+})();
+</script>
+</body>
+</html>
